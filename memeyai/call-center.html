@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Call Center — MemeyAI</title>
+  <meta name="description" content="MemeyAI's professional call center services — customer support, outbound campaigns, and managed communication solutions." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+  .cc-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(238,238,238,0.5);
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(238,238,238,0.8);
+    margin-bottom: 80px;
+    box-shadow: 0 4px 24px rgba(10,22,40,0.04);
+  }
+
+  .cc-stat {
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(8px);
+    padding: 36px 24px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  .cc-stat:hover {
+    background: rgba(255,255,255,1);
+  }
+
+  .cc-stat-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 44px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #1E6BFF 0%, #5B2D8E 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .cc-stat-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #5A6A82;
+    margin-top: 6px;
+  }
+
+  /* Services */
+  .cc-service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .cc-service-card {
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(238,238,238,0.9);
+    border-radius: 18px;
+    padding: 32px 26px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cc-service-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(30,107,255,0.25), rgba(91,45,142,0.12), transparent, rgba(30,107,255,0.12));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .cc-service-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #1E6BFF, #5B2D8E);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+
+  .cc-service-card:hover {
+    box-shadow: 0 20px 60px rgba(30,107,255,0.12), 0 8px 24px rgba(91,45,142,0.06);
+    transform: translateY(-5px);
+    border-color: transparent;
+  }
+
+  .cc-service-card:hover::before {
+    opacity: 1;
+  }
+
+  .cc-service-card:hover::after {
+    transform: scaleX(1);
+  }
+
+  .cc-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 18px;
+  }
+
+  .cc-icon.blue { 
+    background: linear-gradient(135deg, #E5EFFF, #D0E4FF);
+    border: 1px solid rgba(30,107,255,0.2);
+  }
+  .cc-icon.purple { 
+    background: linear-gradient(135deg, #EEE8FF, #E0D8FF);
+    border: 1px solid rgba(91,45,142,0.2);
+  }
+
+  .cc-service-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: #0A1628;
+    margin-bottom: 10px;
+  }
+
+  .cc-service-card p {
+    font-size: 13.5px;
+    color: #5A6A82;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .cc-feature-list {
+    list-style: none;
+  }
+
+  .cc-feature-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #374151;
+    margin-bottom: 7px;
+  }
+
+  .cc-feature-list li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1E6BFF, #5B2D8E);
+    flex-shrink: 0;
+    box-shadow: 0 0 6px rgba(30,107,255,0.3);
+  }
+
+  /* Two-column intro */
+  .cc-intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .cc-intro-img {
+    width: 100%;
+    border-radius: 20px;
+    height: 420px;
+    object-fit: cover;
+    border: 1px solid rgba(238,232,255,0.5);
+    box-shadow: 0 20px 60px rgba(30,107,255,0.1);
+  }
+
+  .cc-intro-img-ph {
+    width: 100%;
+    border-radius: 20px;
+    height: 420px;
+    background: linear-gradient(135deg, #EEE8FF 0%, #E5EFFF 50%, #F0F0FF 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    border: 2px dashed rgba(201,184,232,0.5);
+  }
+
+  /* Industries served */
+  .industry-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+  }
+
+  .ind-pill {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(238,238,238,0.9);
+    border-radius: 14px;
+    padding: 22px 14px;
+    text-align: center;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 10px rgba(10,22,40,0.03);
+  }
+
+  .ind-pill:hover {
+    border-color: #1E6BFF;
+    box-shadow: 0 12px 32px rgba(30,107,255,0.12);
+    transform: translateY(-3px);
+    background: rgba(255,255,255,0.95);
+  }
+
+  .ind-pill-icon {
+    font-size: 28px;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .ind-pill p {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #0A1628;
+  }
+
+  /* Contact band */
+  .cc-contact-band {
+    background: linear-gradient(160deg, #0A1628 0%, #150e30 100%);
+    border-radius: 24px;
+    padding: 64px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(91,45,142,0.2);
+  }
+
+  .cc-contact-band::before {
+    content: '';
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(30,107,255,0.25) 0%, transparent 70%);
+    right: -120px;
+    top: -120px;
+    pointer-events: none;
+    animation: float 10s ease-in-out infinite;
+  }
+
+  .cc-contact-band::after {
+    content: '';
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(91,45,142,0.25) 0%, transparent 70%);
+    left: -100px;
+    bottom: -100px;
+    pointer-events: none;
+    animation: float 12s ease-in-out infinite reverse;
+  }
+
+  .cc-contact-info h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 14px;
+    letter-spacing: -0.5px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cc-contact-info p {
+    font-size: 14.5px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.8;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cc-channels {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cc-channel {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 18px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    text-decoration: none;
+    transition: all 0.25s;
+    backdrop-filter: blur(4px);
+  }
+
+  .cc-channel:hover {
+    background: rgba(30,107,255,0.2);
+    border-color: rgba(30,107,255,0.35);
+    transform: translateX(4px);
+  }
+
+  .cc-channel-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: rgba(30,107,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .cc-channel-text h5 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 2px;
+  }
+
+  .cc-channel-text p {
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.55);
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .cc-channel[style*="cursor:default"] {
+    cursor: default !important;
+  }
+
+  .cc-channel[style*="cursor:default"]:hover {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(255,255,255,0.1);
+    transform: none;
+  }
+
+  /* Quote form */
+  .cc-form {
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(14px);
+    border-radius: 20px;
+    padding: 40px;
+    position: relative;
+    z-index: 1;
+    border: 1px solid rgba(238,238,238,0.9);
+    box-shadow: 0 10px 40px rgba(10,22,40,0.06);
+  }
+
+  .cc-form h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #0A1628;
+    margin-bottom: 24px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 6px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 11px 16px;
+    border: 1.5px solid #E0E6EE;
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    color: #0D0D1A;
+    outline: none;
+    transition: all 0.25s;
+    background: rgba(255,255,255,0.9);
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: #1E6BFF;
+    box-shadow: 0 0 0 3px rgba(30,107,255,0.08);
+    background: #FFFFFF;
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 90px;
+  }
+
+  @media (max-width: 1024px) {
+    .cc-service-grid { grid-template-columns: 1fr 1fr; }
+    .industry-row { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media (max-width: 900px) {
+    .cc-stats { grid-template-columns: 1fr 1fr; }
+    .cc-service-grid { grid-template-columns: 1fr; }
+    .cc-intro-grid { grid-template-columns: 1fr; gap: 40px; }
+    .cc-contact-band { grid-template-columns: 1fr; padding: 40px; }
+    .form-row { grid-template-columns: 1fr; }
+    .industry-row { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 480px) {
+    .cc-stats { grid-template-columns: 1fr 1fr; }
+    .industry-row { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+    <img src="images//logo.png" alt="MemeyAI" onerror="this.style.display='none'" />
+    <span>Memey<em>AI</em></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li class="nav-dropdown"><a href="about.html" class="nav-dropdown-trigger">About</a>
+      <div class="dropdown-menu" id="about-dd">
+        <a href="about.html">About Us</a>
+        <a href="gallery.html">Gallery</a>
+      </div>
+    </li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="library.html">Library</a></li>
+    <li><a href="call-center.html" class="active">Call Center</a></li>
+    <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">Home</a><a href="about.html">About Us</a><a href="gallery.html">Gallery</a>
+  <a href="services.html">Services</a><a href="products.html">Products</a>
+  <a href="library.html">Library</a><a href="call-center.html">Call Center</a><a href="contact.html">Contact</a>
+</div>
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="breadcrumb"><a href="index.html">Home</a> › Call Center</div>
+  <h1>Professional <span style="color:#4E9BFF;">Call Center</span> Services</h1>
+  <p>Delivering exceptional customer support and outbound communication services that keep your clients satisfied and your business growing.</p>
+</section>
+
+<!-- STATS -->
+<section class="section">
+  <div class="container">
+    <div class="cc-stats fade-up">
+      <div class="cc-stat">
+        <div class="cc-stat-num" data-count="98">0</div>
+        <div class="cc-stat-label">% Customer Satisfaction</div>
+      </div>
+      <div class="cc-stat">
+        <div class="cc-stat-num" data-count="24">0</div>
+        <div class="cc-stat-label">Hr Support Availability</div>
+      </div>
+      <div class="cc-stat">
+        <div class="cc-stat-num" data-count="50">0</div>
+        <div class="cc-stat-label">+ Trained Agents</div>
+      </div>
+      <div class="cc-stat">
+        <div class="cc-stat-num" data-count="15">0</div>
+        <div class="cc-stat-label">Seconds Avg Response Time</div>
+      </div>
+    </div>
+
+    <!-- Intro -->
+    <div class="cc-intro-grid">
+      <div class="fade-up">
+        <span class="eyebrow">About Our Call Center</span>
+        <h2 class="section-title">More Than Just <span>Answering Calls</span></h2>
+        <div class="divider"></div>
+        <p style="font-size:15px;color:#5A6A82;line-height:1.8;margin-bottom:14px;">Our call center is a fully staffed, tech-enabled communications hub that supports businesses across industries with inbound support, outbound campaigns, and customer engagement strategies that actually work.</p>
+        <p style="font-size:15px;color:#5A6A82;line-height:1.8;margin-bottom:28px;">We combine human expertise with AI-powered tools — including our FLEXPOS and DawaTrack integrations — to ensure every interaction is informed, efficient, and professional.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="#get-quote" class="btn-primary">Get a Quote</a>
+          <a href="contact.html" class="btn-outline">Contact Our Team</a>
+        </div>
+      </div>
+      <div class="fade-up">
+        <!-- IMAGE SLOT: Call center / agents image -->
+        <img src="images//services/call-center.jpg" alt="Call Center Agents" class="cc-intro-img"
+          onerror="this.outerHTML='<div class=\'cc-intro-img-ph\'>📞</div>'" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section-alt">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:48px;" class="fade-up">
+      <span class="eyebrow">What We Offer</span>
+      <h2 class="section-title">Call Center <span>Services</span></h2>
+      <p class="section-subtitle" style="margin:12px auto 0;text-align:center;">A complete range of communication services tailored to your business needs.</p>
+    </div>
+
+    <div class="cc-service-grid">
+
+      <div class="cc-service-card fade-up">
+        <div class="cc-icon blue">📲</div>
+        <h3>Inbound Customer Support</h3>
+        <p>Professional agents handle all incoming calls, emails, and messages — ensuring your customers always receive prompt, courteous, and knowledgeable assistance.</p>
+        <ul class="cc-feature-list">
+          <li>24/7 phone support</li>
+          <li>Email & live chat handling</li>
+          <li>Complaint resolution</li>
+          <li>Order & billing enquiries</li>
+          <li>Multilingual support</li>
+        </ul>
+      </div>
+
+      <div class="cc-service-card fade-up">
+        <div class="cc-icon purple">📣</div>
+        <h3>Outbound Sales & Campaigns</h3>
+        <p>Proactive outbound calling for lead generation, sales campaigns, market surveys, and appointment scheduling — executed with precision and professionalism.</p>
+        <ul class="cc-feature-list">
+          <li>Lead generation calls</li>
+          <li>Sales & upselling campaigns</li>
+          <li>Market research surveys</li>
+          <li>Appointment scheduling</li>
+          <li>Follow-up calling</li>
+        </ul>
+      </div>
+
+      <div class="cc-service-card fade-up">
+        <div class="cc-icon blue">🤖</div>
+        <h3>AI-Assisted Call Handling</h3>
+        <p>Integrating intelligent automation with our call center operations — including AI triage, smart call routing, and data capture — to speed up resolution times and reduce costs.</p>
+        <ul class="cc-feature-list">
+          <li>AI call routing</li>
+          <li>Automated first response</li>
+          <li>CRM data capture</li>
+          <li>Sentiment analysis</li>
+          <li>Real-time agent assist</li>
+        </ul>
+      </div>
+
+      <div class="cc-service-card fade-up">
+        <div class="cc-icon purple">🏥</div>
+        <h3>Healthcare Communication</h3>
+        <p>Dedicated healthcare call support integrated with DawaTrack — handling patient follow-ups, appointment reminders, medication adherence calls, and clinical escalations.</p>
+        <ul class="cc-feature-list">
+          <li>Patient follow-up calls</li>
+          <li>Appointment reminders</li>
+          <li>DawaTrack integration</li>
+          <li>HAMAT Hospital partnership</li>
+          <li>Medical query routing</li>
+        </ul>
+      </div>
+
+      <div class="cc-service-card fade-up">
+        <div class="cc-icon blue">📊</div>
+        <h3>Business Process Outsourcing</h3>
+        <p>Offload your entire customer communication function to our team — from staffing and training to quality assurance and performance reporting.</p>
+        <ul class="cc-feature-list">
+          <li>Full BPO packages</li>
+          <li>Dedicated agent teams</li>
+          <li>Quality assurance monitoring</li>
+          <li>Performance reporting</li>
+          <li>SLA-backed delivery</li>
+        </ul>
+      </div>
+
+      <div class="cc-service-card fade-up">
+        <div class="cc-icon purple">🌍</div>
+        <h3>Multilingual Support</h3>
+        <p>Serving a diverse African market means communicating in the languages your customers prefer — English, Swahili, French, and more, across nine countries.</p>
+        <ul class="cc-feature-list">
+          <li>English & Swahili</li>
+          <li>French-speaking markets</li>
+          <li>Pan-African coverage</li>
+          <li>Cultural sensitivity training</li>
+          <li>Regional dialect support</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="section">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:40px;" class="fade-up">
+      <span class="eyebrow">Who We Serve</span>
+      <h2 class="section-title">Industries We <span>Support</span></h2>
+    </div>
+    <div class="industry-row fade-up">
+      <div class="ind-pill">
+        <span class="ind-pill-icon">🏥</span>
+        <p>Healthcare</p>
+      </div>
+      <div class="ind-pill">
+        <span class="ind-pill-icon">🏦</span>
+        <p>Banking & Finance</p>
+      </div>
+      <div class="ind-pill">
+        <span class="ind-pill-icon">🛒</span>
+        <p>Retail & E-commerce</p>
+      </div>
+      <div class="ind-pill">
+        <span class="ind-pill-icon">🏨</span>
+        <p>Hospitality</p>
+      </div>
+      <div class="ind-pill">
+        <span class="ind-pill-icon">🌾</span>
+        <p>Agriculture</p>
+      </div>
+      <div class="ind-pill">
+        <span class="ind-pill-icon">⚖️</span>
+        <p>Legal Services</p>
+      </div>
+      <div class="ind-pill">
+        <span class="ind-pill-icon">📱</span>
+        <p>Telecoms & Tech</p>
+      </div>
+      <div class="ind-pill">
+        <span class="ind-pill-icon">🚗</span>
+        <p>Automotive</p>
+      </div>
+      <div class="ind-pill">
+        <span class="ind-pill-icon">🎓</span>
+        <p>Education</p>
+      </div>
+      <div class="ind-pill">
+        <span class="ind-pill-icon">🏗️</span>
+        <p>Construction</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT BAND + FORM -->
+<section id="get-quote" style="padding:0 0 90px;">
+  <div class="container">
+    <div class="cc-contact-band fade-up">
+      <div class="cc-contact-info" style="position:relative;z-index:1;">
+        <h3>Ready to Outsource<br>Your Communications?</h3>
+        <p>Our team is standing by to discuss your call center needs. Reach out through any channel below or fill in the quote form.</p>
+        <div class="cc-channels">
+          <a href="tel:+254794153677" class="cc-channel">
+            <div class="cc-channel-icon">📞</div>
+            <div class="cc-channel-text">
+              <h5>Phone</h5>
+              <p>+254 794 153677</p>
+            </div>
+          </a>
+          <a href="https://wa.me/254794153677" target="_blank" class="cc-channel">
+            <div class="cc-channel-icon">💬</div>
+            <div class="cc-channel-text">
+              <h5>WhatsApp</h5>
+              <p>Chat with our team instantly</p>
+            </div>
+          </a>
+          <a href="mailto:Relations@memeyai.com" class="cc-channel">
+            <div class="cc-channel-icon">✉️</div>
+            <div class="cc-channel-text">
+              <h5>Email</h5>
+              <p>Relations@memeyai.com</p>
+            </div>
+          </a>
+          <div class="cc-channel" style="cursor:default;">
+            <div class="cc-channel-icon">🕐</div>
+            <div class="cc-channel-text">
+              <h5>Operating Hours</h5>
+              <p>Mon – Fri: 8AM – 8PM EAT</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cc-form" style="position:relative;z-index:1;">
+        <h4>Request a Call Center Quote</h4>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="Full name" />
+          </div>
+          <div class="form-group">
+            <label>Company Name</label>
+            <input type="text" placeholder="Your company" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+254 ..." />
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="you@company.com" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Service Required</label>
+          <select>
+            <option value="">Select a service</option>
+            <option>Inbound Customer Support</option>
+            <option>Outbound Sales Campaigns</option>
+            <option>AI-Assisted Call Handling</option>
+            <option>Healthcare Communication</option>
+            <option>BPO Package</option>
+            <option>Multilingual Support</option>
+            <option>Full Custom Package</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Expected Monthly Call Volume</label>
+          <select>
+            <option value="">Select range</option>
+            <option>Under 500 calls</option>
+            <option>500 – 2,000 calls</option>
+            <option>2,000 – 10,000 calls</option>
+            <option>10,000+ calls</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Additional Notes</label>
+          <textarea placeholder="Tell us more about your needs..."></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%;justify-content:center;">Submit Request</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-wrap">
+          <img src="images//logo.png" alt="MemeyAI" onerror="this.style.display='none'" />
+          <span>Memey<em>AI</em></span>
+        </div>
+        <p>Delivering AI-powered solutions that empower creators, startups, and communities across Africa.</p>
+        <div class="footer-social">
+          <a href="https://x.com/MemeyAIOfficial" target="_blank">𝕏</a>
+          <a href="https://www.facebook.com/profile.php?id=61565001413644" target="_blank">f</a>
+          <a href="https://www.instagram.com/memeyaiofficial/" target="_blank">ig</a>
+          <a href="https://www.linkedin.com/company/102518929/" target="_blank">in</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li><li><a href="products.html">Products</a></li>
+          <li><a href="library.html">Library</a></li><li><a href="call-center.html">Call Center</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Call Center Services</h4>
+        <ul>
+          <li><a href="call-center.html">Inbound Support</a></li>
+          <li><a href="call-center.html">Outbound Campaigns</a></li>
+          <li><a href="call-center.html">AI Call Handling</a></li>
+          <li><a href="call-center.html">Healthcare Comms</a></li>
+          <li><a href="call-center.html">BPO Services</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Northern By-Pass, Thome Sq. Nairobi</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01-.07.13 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.27-.36a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          <span>+254 794 153677</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>Relations@memeyai.com</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 MemeyAI. All Rights Reserved.</p>
+      <p>Designed by MemeyAI Digital Solutions</p>
+    </div>
+  </div>
+</footer>
+
+<div class="chat-trigger">
+  <div class="chat-bubble" id="chatBubble">
+    <div class="chat-bubble-header">
+      <div class="chat-bubble-avatar">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </div>
+      <div class="chat-bubble-info">
+        <h5>MemeyAI Team</h5>
+        <span><i class="online-dot"></i> Online — ready to help</span>
+      </div>
+    </div>
+    <p class="chat-message">👋 Hello there! Interested in our call center services? Let's talk!</p>
+    <div class="chat-actions">
+      <a href="https://wa.me/254794153677" target="_blank" class="chat-action-btn">Chat on WhatsApp</a>
+      <a href="#get-quote" class="chat-action-btn">Get a Quote</a>
+    </div>
+  </div>
+  <button class="chat-btn" aria-label="Chat with us">
+    <img class="chat-avatar" src="" alt="" />
+    <svg class="chat-icon" width="22" height="22" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+  </button>
+</div>
+
+<script src="js/main.js"></script>
+<div class="noise-overlay"></div>
+</body>
+</html>

@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Library — MemeyAI</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+  .library-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .library-hero-img {
+    width: 100%;
+    border-radius: 20px;
+    height: 400px;
+    object-fit: cover;
+    border: 1px solid rgba(238,232,255,0.5);
+    box-shadow: 0 20px 60px rgba(30,107,255,0.1);
+    /* IMAGE SLOT: library main image */
+  }
+
+  .library-hero-img-ph {
+    width: 100%;
+    border-radius: 20px;
+    height: 400px;
+    background: linear-gradient(135deg, #EEE8FF 0%, #E5EFFF 50%, #F0F0FF 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    border: 2px dashed rgba(201,184,232,0.5);
+  }
+
+  .library-services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+
+  .lib-service-card {
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(238,238,238,0.9);
+    border-radius: 16px;
+    padding: 30px;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .lib-service-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(30,107,255,0.2), rgba(91,45,142,0.1), transparent);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .lib-service-card:hover {
+    border-color: transparent;
+    box-shadow: 0 16px 48px rgba(30,107,255,0.1), 0 4px 16px rgba(91,45,142,0.05);
+    transform: translateY(-4px);
+  }
+
+  .lib-service-card:hover::before {
+    opacity: 1;
+  }
+
+  .lib-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #EEE8FF, #E5EFFF);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+    border: 1px solid rgba(201,184,232,0.3);
+  }
+
+  .lib-service-text h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0A1628;
+    margin-bottom: 8px;
+  }
+
+  .lib-service-text p {
+    font-size: 13.5px;
+    color: #5A6A82;
+    line-height: 1.65;
+  }
+
+  /* Ways to support */
+  .support-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .support-ways {
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(238,238,238,0.9);
+    border-radius: 18px;
+    padding: 34px;
+  }
+
+  .support-ways h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: #0A1628;
+    margin-bottom: 22px;
+  }
+
+  .support-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(245,245,245,0.8);
+  }
+
+  .support-item:last-child { border-bottom: none; }
+
+  .support-item-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #E5EFFF, #EEE8FF);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    border: 1px solid rgba(30,107,255,0.12);
+  }
+
+  .support-item-text h5 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0A1628;
+    margin-bottom: 3px;
+  }
+
+  .support-item-text p {
+    font-size: 13px;
+    color: #5A6A82;
+    line-height: 1.55;
+  }
+
+  /* Volunteer form */
+  .volunteer-card {
+    background: linear-gradient(160deg, #0A1628 0%, #132040 50%, #1a1440 100%);
+    border-radius: 18px;
+    padding: 38px;
+    color: #FFFFFF;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(91,45,142,0.2);
+  }
+
+  .volunteer-card::before {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(91,45,142,0.3) 0%, transparent 70%);
+    top: -100px;
+    right: -80px;
+    pointer-events: none;
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .volunteer-card::after {
+    content: '';
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(30,107,255,0.2) 0%, transparent 70%);
+    bottom: -80px;
+    left: -60px;
+    pointer-events: none;
+    animation: float 10s ease-in-out infinite reverse;
+  }
+
+  .volunteer-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .volunteer-card p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .vol-form-group {
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .vol-form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 7px;
+    letter-spacing: 0.5px;
+  }
+
+  .vol-form-group input,
+  .vol-form-group select {
+    width: 100%;
+    padding: 11px 16px;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.07);
+    color: #FFFFFF;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.25s;
+  }
+
+  .vol-form-group input::placeholder { color: rgba(255,255,255,0.35); }
+  .vol-form-group input:focus,
+  .vol-form-group select:focus { 
+    border-color: #4E9BFF;
+    background: rgba(255,255,255,0.1);
+  }
+  .vol-form-group select option { background: #132040; }
+
+  /* Second library image */
+  .library-secondary-img {
+    width: 100%;
+    border-radius: 18px;
+    height: 280px;
+    object-fit: cover;
+    border: 1px solid rgba(238,232,255,0.5);
+    box-shadow: 0 10px 30px rgba(30,107,255,0.08);
+    /* IMAGE SLOT: second library image */
+  }
+
+  .library-secondary-img-ph {
+    width: 100%;
+    border-radius: 18px;
+    height: 280px;
+    background: linear-gradient(135deg, #EEE8FF 0%, #E5EFFF 50%, #F0F0FF 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+    border: 2px dashed rgba(201,184,232,0.5);
+  }
+
+  @media (max-width: 900px) {
+    .library-hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .library-services-grid { grid-template-columns: 1fr; }
+    .support-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+    <img src="images//logo.png" alt="MemeyAI" onerror="this.style.display='none'" />
+    <span>Memey<em>AI</em></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li class="nav-dropdown"><a href="about.html" class="nav-dropdown-trigger">About</a>
+      <div class="dropdown-menu" id="about-dd">
+        <a href="about.html">About Us</a>
+        <a href="gallery.html">Gallery</a>
+      </div>
+    </li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="library.html" class="active">Library</a></li>
+    <li><a href="call-center.html">Call Center</a></li>
+    <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">Home</a><a href="about.html">About Us</a><a href="gallery.html">Gallery</a>
+  <a href="services.html">Services</a><a href="products.html">Products</a>
+  <a href="library.html">Library</a><a href="call-center.html">Call Center</a><a href="contact.html">Contact</a>
+</div>
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="breadcrumb"><a href="index.html">Home</a> › Library</div>
+  <h1>MemeyAI <span style="color:#A77DDA;">Community Library</span></h1>
+  <p>Empowering our community through access to knowledge, digital resources, and lifelong learning for all ages.</p>
+</section>
+
+<!-- ABOUT THE LIBRARY -->
+<section class="section">
+  <div class="container">
+    <div class="library-hero-grid">
+      <div class="fade-up">
+        <!-- IMAGE SLOT: Library interior or community learning image -->
+        <img src="images//about/new.jpg" alt="Community Library" class="library-hero-img"
+          onerror="this.outerHTML='<div class=\'library-hero-img-ph\'>📚</div>'" />
+      </div>
+      <div class="fade-up">
+        <span class="eyebrow">About the Library</span>
+        <h2 class="section-title">A Hub for <span>Knowledge & Growth</span></h2>
+        <div class="divider"></div>
+        <p style="font-size:15px;color:#5A6A82;line-height:1.8;margin-bottom:14px;">The MemeyAI Community Library is an initiative to provide free access to educational resources, digital literacy training, and a safe learning environment for our local community.</p>
+        <p style="font-size:15px;color:#5A6A82;line-height:1.8;margin-bottom:28px;">We believe that knowledge should be accessible to everyone, regardless of background or economic status. Our library serves as a bridge between communities and the opportunities that come with learning.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px;">
+          <div style="display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:500;color:#0A1628;">
+            <span style="width:8px;height:8px;border-radius:50%;background:#1E6BFF;display:inline-block;flex-shrink:0;"></span>Diverse book collection
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:500;color:#0A1628;">
+            <span style="width:8px;height:8px;border-radius:50%;background:#1E6BFF;display:inline-block;flex-shrink:0;"></span>Digital access & WiFi
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:500;color:#0A1628;">
+            <span style="width:8px;height:8px;border-radius:50%;background:#5B2D8E;display:inline-block;flex-shrink:0;"></span>Community study spaces
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:500;color:#0A1628;">
+            <span style="width:8px;height:8px;border-radius:50%;background:#5B2D8E;display:inline-block;flex-shrink:0;"></span>Educational programs
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="https://www.mchanga.africa/fundraiser/121056" target="_blank" class="btn-primary">Support the Library</a>
+          <a href="#volunteer" class="btn-outline">Become a Volunteer</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIBRARY SERVICES -->
+<section class="section-alt">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:48px;" class="fade-up">
+      <span class="eyebrow">What We Offer</span>
+      <h2 class="section-title">Library <span>Services</span></h2>
+      <p class="section-subtitle" style="margin:12px auto 0;text-align:center;">Comprehensive resources and programmes for every member of our community.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-bottom:50px;" class="fade-up">
+      <div class="library-services-grid">
+        <div class="lib-service-card">
+          <div class="lib-icon">📖</div>
+          <div class="lib-service-text">
+            <h4>Book Lending</h4>
+            <p>Free borrowing of books across various genres — fiction, non-fiction, educational, and children's literature for all ages.</p>
+          </div>
+        </div>
+        <div class="lib-service-card">
+          <div class="lib-icon">💻</div>
+          <div class="lib-service-text">
+            <h4>Digital Literacy</h4>
+            <p>Computer access, internet services, and digital skills training programmes tailored for all age groups and experience levels.</p>
+          </div>
+        </div>
+        <div class="lib-service-card">
+          <div class="lib-icon">🎓</div>
+          <div class="lib-service-text">
+            <h4>Educational Programmes</h4>
+            <p>After-school tutoring, reading clubs, career workshops, and skill development sessions to build futures.</p>
+          </div>
+        </div>
+        <div class="lib-service-card">
+          <div class="lib-icon">🎮</div>
+          <div class="lib-service-text">
+            <h4>ShuleAI Integration</h4>
+            <p>Access to ShuleAI's gamified CBC curriculum learning — where children engage, explore, and grow through interactive experiences.</p>
+          </div>
+        </div>
+      </div>
+      <!-- IMAGE SLOT: Library services or reading image -->
+      <img src="images//about/new2.jpg" alt="Library Services" class="library-secondary-img"
+        onerror="this.outerHTML='<div class=\'library-secondary-img-ph\'>📚</div>'" />
+    </div>
+  </div>
+</section>
+
+<!-- SUPPORT & VOLUNTEER -->
+<section class="section" id="volunteer">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:48px;" class="fade-up">
+      <span class="eyebrow">Get Involved</span>
+      <h2 class="section-title">Support & <span>Volunteer</span></h2>
+      <p class="section-subtitle" style="margin:12px auto 0;text-align:center;">Your time, skills, or contributions help us create a vibrant learning space that serves everyone.</p>
+    </div>
+
+    <div class="support-grid fade-up">
+      <div class="support-ways">
+        <h3>Ways to Support</h3>
+        <div class="support-item">
+          <div class="support-item-icon">📚</div>
+          <div class="support-item-text">
+            <h5>Book Donations</h5>
+            <p>Donate new or gently used books across any genre — educational, fiction, or children's.</p>
+          </div>
+        </div>
+        <div class="support-item">
+          <div class="support-item-icon">💳</div>
+          <div class="support-item-text">
+            <h5>Financial Contributions</h5>
+            <p>Help us acquire books, computers, furniture, and educational materials through M-Changa.</p>
+          </div>
+        </div>
+        <div class="support-item">
+          <div class="support-item-icon">🖥️</div>
+          <div class="support-item-text">
+            <h5>Equipment Donations</h5>
+            <p>Computers, tablets, routers — any working tech equipment that can support digital learning.</p>
+          </div>
+        </div>
+        <div class="support-item">
+          <div class="support-item-icon">🙋</div>
+          <div class="support-item-text">
+            <h5>Volunteer Your Time</h5>
+            <p>Offer your skills in teaching, tech support, library management, or event organisation.</p>
+          </div>
+        </div>
+        <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="https://www.mchanga.africa/fundraiser/121056" target="_blank" class="btn-primary">Donate Online</a>
+          <a href="contact.html" class="btn-outline">Contact Us</a>
+        </div>
+      </div>
+
+      <div class="volunteer-card">
+        <h3>Become a Volunteer</h3>
+        <p>Join us in making a positive impact in our community. Fill in the form below and our team will reach out to you.</p>
+        <div class="vol-form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="Your full name" />
+        </div>
+        <div class="vol-form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com" />
+        </div>
+        <div class="vol-form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+254 ..." />
+        </div>
+        <div class="vol-form-group">
+          <label>Area of Interest</label>
+          <select>
+            <option value="">Select Interest</option>
+            <option>Tutoring / Teaching</option>
+            <option>Library Assistance</option>
+            <option>Event Organisation</option>
+            <option>Tech Support</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <button class="btn-primary" style="width:100%;justify-content:center;margin-top:8px;">Apply to Volunteer</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-wrap">
+          <img src="images//logo.png" alt="MemeyAI" onerror="this.style.display='none'" />
+          <span>Memey<em>AI</em></span>
+        </div>
+        <p>Delivering AI-powered solutions that empower creators, startups, and communities across Africa.</p>
+        <div class="footer-social">
+          <a href="https://x.com/MemeyAIOfficial" target="_blank">𝕏</a>
+          <a href="https://www.facebook.com/profile.php?id=61565001413644" target="_blank">f</a>
+          <a href="https://www.instagram.com/memeyaiofficial/" target="_blank">ig</a>
+          <a href="https://www.linkedin.com/company/102518929/" target="_blank">in</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li><li><a href="products.html">Products</a></li>
+          <li><a href="library.html">Library</a></li><li><a href="call-center.html">Call Center</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html">Web Development</a></li>
+          <li><a href="services.html">Digital Marketing</a></li>
+          <li><a href="services.html">Community Engagement</a></li>
+          <li><a href="call-center.html">Call Center</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Northern By-Pass, Thome Sq. Nairobi</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01-.07.13 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.27-.36a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          <span>+254 794 153677</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>Relations@memeyai.com</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 MemeyAI. All Rights Reserved.</p>
+      <p>Designed by MemeyAI Digital Solutions</p>
+    </div>
+  </div>
+</footer>
+
+<div class="chat-trigger">
+  <div class="chat-bubble" id="chatBubble">
+    <div class="chat-bubble-header">
+      <div class="chat-bubble-avatar">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </div>
+      <div class="chat-bubble-info">
+        <h5>MemeyAI Team</h5>
+        <span><i class="online-dot"></i> Online — ready to help</span>
+      </div>
+    </div>
+    <p class="chat-message">👋 Hello there! Want to support our community library? We'd love to hear from you!</p>
+    <div class="chat-actions">
+      <a href="https://wa.me/254794153677" target="_blank" class="chat-action-btn">Chat on WhatsApp</a>
+      <a href="contact.html" class="chat-action-btn">Send us a Message</a>
+    </div>
+  </div>
+  <button class="chat-btn" aria-label="Chat with us">
+    <img class="chat-avatar" src="" alt="" />
+    <svg class="chat-icon" width="22" height="22" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+  </button>
+</div>
+<script src="js/main.js"></script>
+<div class="noise-overlay"></div>
+</body>
+</html>
